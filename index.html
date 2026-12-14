@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Certifications &amp; Badges</title>
+  <meta name="description" content="A portfolio of my certifications and badges.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏅</text></svg>">
+  <link rel="stylesheet" href="styles.css?v=4">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('certfolio:theme'); } catch (e) {}
+      if (!t) t = 'light';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+</head>
+<body>
+  <div class="bg-blobs" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <header class="hero container">
+    <div class="hero-text">
+      <p class="eyebrow">Certifications &amp; Badges</p>
+      <h1 id="profileName" spellcheck="false" data-placeholder="Your name"></h1>
+      <p id="profileHeadline" class="headline" spellcheck="false" data-placeholder="Add a short headline…"></p>
+    </div>
+    <div class="hero-actions">
+      <button id="themeBtn" class="icon-btn" type="button" aria-label="Toggle light/dark theme"></button>
+      <details class="menu manage-ui" id="moreMenu">
+        <summary class="icon-btn" aria-label="More options" title="Backup, import &amp; publish">⋯</summary>
+        <div class="menu-list" role="menu">
+          <button type="button" data-menu="export">Export backup (.json)</button>
+          <button type="button" data-menu="publish">Export for publishing (data.json)</button>
+          <button type="button" data-menu="import">Import from file…</button>
+          <hr>
+          <button type="button" data-menu="samples">Add sample entries</button>
+          <button type="button" data-menu="clear" class="danger">Delete everything…</button>
+        </div>
+      </details>
+      <button id="modeBtn" class="btn btn-primary manage-ui" type="button"></button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="sampleBanner" class="banner" hidden>
+      <span>👋 These are <strong>sample entries</strong> so you can see how it looks. Switch to <strong>Manage</strong> to add your own.</span>
+      <button type="button" class="btn btn-sm" id="removeSamples">Remove samples</button>
+    </div>
+
+    <section id="stats" class="stats" aria-label="Summary"></section>
+
+    <section class="toolbar" aria-label="Filters">
+      <label class="search">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input id="search" type="search" placeholder="Search title, issuer, skill, ID…" autocomplete="off" aria-label="Search">
+        <kbd>/</kbd>
+      </label>
+      <div class="segmented" id="typeFilter" role="group" aria-label="Type">
+        <button type="button" data-type="all">All</button>
+        <button type="button" data-type="certificate">Certificates</button>
+        <button type="button" data-type="badge">Badges</button>
+      </div>
+      <select id="statusFilter" aria-label="Status">
+        <option value="all">Any status</option>
+        <option value="active">Active</option>
+        <option value="expiring">Expiring soon</option>
+        <option value="expired">Expired</option>
+      </select>
+    </section>
+
+    <div id="skills" class="skills"></div>
+
+    <p class="manage-hint">
+      <strong>Manage mode:</strong> use ‹ › on a card to move it · ★ to feature it ·
+      press <kbd>N</kbd> to add a new one · click your name or headline to change it.
+    </p>
+
+    <section id="grid" class="grid" aria-label="Credentials"></section>
+    <div id="empty" class="empty" hidden></div>
+  </main>
+
+  <footer class="site-foot container">
+    <span id="footText"></span>
+  </footer>
+
+  <!-- Add / edit dialog -->
+  <dialog id="editor" aria-labelledby="editorTitle">
+    <form id="editorForm" novalidate>
+      <header class="dialog-head">
+        <h2 id="editorTitle">Add credential</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Close">✕</button>
+      </header>
+      <div class="dialog-body form-grid">
+        <div class="field span-2">
+          <span class="label">Type</span>
+          <div class="segmented" role="radiogroup" aria-label="Type">
+            <label><input type="radio" name="type" value="certificate" checked><span>Certificate</span></label>
+            <label><input type="radio" name="type" value="badge"><span>Badge</span></label>
+          </div>
+        </div>
+
+        <div class="field span-2">
+          <span class="label">Image</span>
+          <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload image or PDF">
+            <div class="dz-preview" id="dzPreview"></div>
+            <div class="dz-text">
+              <strong>Drop an image or PDF here</strong>, click to browse, or paste (Ctrl+V)
+              <small>PNG, JPG, WEBP, SVG or PDF (first page is used). Large images are resized automatically.</small>
+            </div>
+          </div>
+          <input type="file" id="imageInput" hidden>
+        </div>
+        <label class="field span-2"><span class="label">…or image URL</span>
+          <input name="imageUrl" type="url" placeholder="https://images.example.com/my-badge.png"></label>
+
+        <label class="field span-2"><span class="label">Title *</span>
+          <input name="title" required maxlength="140" placeholder="e.g. Cloud Architecture Associate"></label>
+        <label class="field"><span class="label">Issuer</span>
+          <input name="issuer" list="issuerList" maxlength="120" placeholder="Organization"></label>
+        <label class="field"><span class="label">Credential ID</span>
+          <input name="credentialId" maxlength="120"></label>
+        <label class="field"><span class="label">Issue date</span>
+          <input name="issueDate" type="date"></label>
+        <label class="field"><span class="label">Expiry date</span>
+          <input name="expiryDate" type="date"><small>Leave empty if it never expires</small></label>
+        <label class="field span-2"><span class="label">Verification URL</span>
+          <input name="url" type="url" placeholder="https://…"></label>
+        <label class="field span-2"><span class="label">Skills</span>
+          <input name="skills" placeholder="Comma separated, e.g. Python, Cloud, Security"></label>
+        <label class="field span-2"><span class="label">Description</span>
+          <textarea name="description" rows="3" maxlength="2000" placeholder="What did you learn or demonstrate?"></textarea></label>
+        <label class="check span-2"><input type="checkbox" name="featured"> ⭐ Feature this (highlighted on the page)</label>
+        <p class="form-error span-2" id="formError" role="alert" hidden></p>
+      </div>
+      <footer class="dialog-foot">
+        <button type="button" class="btn" data-close>Cancel</button>
+        <button type="submit" class="btn btn-primary">Save</button>
+      </footer>
+    </form>
+  </dialog>
+  <datalist id="issuerList"></datalist>
+
+  <!-- Detail dialog -->
+  <dialog id="detail" aria-labelledby="detailTitle"></dialog>
+
+  <input type="file" id="importInput" accept="application/json,.json" hidden>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <script src="app.js?v=4"></script>
+</body>
+</html>
