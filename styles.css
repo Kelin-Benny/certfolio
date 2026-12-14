@@ -1,4 +1,4 @@
-/* ---------- Theme ---------- */
+/* ---------- Colours (light theme only) ---------- */
 :root {
   --radius: 18px;
   --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -8,21 +8,6 @@
   --ok: #34d399;
   --warn: #f5b83d;
   --bad: #f87171;
-}
-[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #0a0c14;
-  --text: #e9ebf5;
-  --muted: #99a0b8;
-  --surface: rgba(255, 255, 255, .045);
-  --surface-2: rgba(255, 255, 255, .08);
-  --surface-solid: #141827;
-  --border: rgba(255, 255, 255, .09);
-  --shadow: 0 10px 30px rgba(0, 0, 0, .35);
-  --shadow-lg: 0 24px 60px rgba(0, 0, 0, .55);
-  --blob-opacity: .33;
-}
-[data-theme="light"] {
   color-scheme: light;
   --bg: #f4f5fb;
   --text: #161a2b;

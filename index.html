@@ -6,15 +6,7 @@
   <title>Certifications &amp; Badges</title>
   <meta name="description" content="A portfolio of my certifications and badges.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏅</text></svg>">
-  <link rel="stylesheet" href="styles.css?v=4">
-  <script>
-    (function () {
-      var t = null;
-      try { t = localStorage.getItem('certfolio:theme'); } catch (e) {}
-      if (!t) t = 'light';
-      document.documentElement.dataset.theme = t;
-    })();
-  </script>
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
   <div class="bg-blobs" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -26,7 +18,6 @@
       <p id="profileHeadline" class="headline" spellcheck="false" data-placeholder="Add a short headline…"></p>
     </div>
     <div class="hero-actions">
-      <button id="themeBtn" class="icon-btn" type="button" aria-label="Toggle light/dark theme"></button>
       <details class="menu manage-ui" id="moreMenu">
         <summary class="icon-btn" aria-label="More options" title="Backup, import &amp; publish">⋯</summary>
         <div class="menu-list" role="menu">
@@ -147,6 +138,6 @@
   <input type="file" id="importInput" accept="application/json,.json" hidden>
   <div id="toasts" class="toasts" aria-live="polite"></div>
 
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

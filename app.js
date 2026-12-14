@@ -14,7 +14,6 @@
 /* ---------- 1. Settings ---------- */
 
 const STORAGE_KEY = 'certfolio:v1';      // where the data is kept in localStorage
-const THEME_KEY = 'certfolio:theme';     // where the light/dark choice is kept
 const EXPIRING_SOON_DAYS = 60;           // "expiring soon" means within this many days
 const MAX_IMAGE_SIZE = 900;              // uploaded images are shrunk to this size (in pixels)
 
@@ -291,8 +290,6 @@ function renderControls() {
   $('#statusFilter').value = filters.status;
   $('#modeBtn').textContent = manageMode ? '✓ Done' : '✎ Manage';
 
-  const isDark = document.documentElement.dataset.theme === 'dark';
-  $('#themeBtn').textContent = isDark ? '☀' : '☾';
 
   const hasSamples = data.items.some(item => item.sample);
   $('#sampleBanner').hidden = readOnly || !hasSamples;
@@ -1060,14 +1057,6 @@ $('#empty').addEventListener('click', event => {
 $('#modeBtn').addEventListener('click', () => {
   manageMode = !manageMode;
   render();
-});
-
-$('#themeBtn').addEventListener('click', () => {
-  const isDark = document.documentElement.dataset.theme === 'dark';
-  const newTheme = isDark ? 'light' : 'dark';
-  document.documentElement.dataset.theme = newTheme;
-  localStorage.setItem(THEME_KEY, newTheme);
-  renderControls();
 });
 
 $('#removeSamples').addEventListener('click', () => {
